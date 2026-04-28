@@ -1,0 +1,472 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de Recepción - Psicosentidos</title>
+    <style>
+        :root {
+            --ps-green: #4CAF50;
+            --ps-light-green: #f1f8e9;
+            --ps-amber: #FFB300;
+            --ps-dark: #2c3e50;
+            --ps-white: #ffffff;
+            --ps-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        body {
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: #f8faf9;
+            color: var(--ps-dark);
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        header {
+            background-color: var(--ps-white);
+            width: 100%;
+            padding: 15px 0;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            text-align: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        header img {
+            max-height: 60px;
+        }
+        .container {
+            width: 95%;
+            max-width: 750px;
+            background: var(--ps-white);
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: var(--ps-shadow);
+            margin: 25px 0;
+        }
+        .step {
+            display: none;
+            animation: slideIn 0.3s ease-out;
+        }
+        .step.active {
+            display: block;
+        }
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(15px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        h2 {
+            color: var(--ps-green);
+            font-size: 1.3rem;
+            margin-top: 0;
+            border-bottom: 2px solid var(--ps-light-green);
+            padding-bottom: 10px;
+        }
+        .input-group {
+            background: var(--ps-light-green);
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+        input[type="text"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid transparent;
+            border-radius: 6px;
+            font-size: 1rem;
+            outline: none;
+            transition: border 0.3s;
+            box-sizing: border-box;
+        }
+        input[type="text"]:focus {
+            border-color: var(--ps-green);
+        }
+        .message-box {
+            background-color: #fafafa;
+            border: 1px solid #e0e0e0;
+            border-left: 5px solid var(--ps-green);
+            padding: 15px;
+            margin: 15px 0;
+            border-radius: 4px;
+            font-size: 0.95rem;
+            line-height: 1.5;
+            white-space: pre-wrap;
+            color: #333;
+        }
+        .message-box.follow-up {
+            border-left-color: var(--ps-amber);
+            background-color: #fffdf5;
+        }
+        .btn-copy {
+            background-color: var(--ps-dark);
+            color: white;
+            border: none;
+            padding: 8px 14px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-bottom: 15px;
+        }
+        .btn-copy:hover { background-color: #1a252f; }
+        .options-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        .btn-nav {
+            background-color: var(--ps-amber);
+            color: var(--ps-dark);
+            border: none;
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 0.9rem;
+            transition: background 0.2s;
+        }
+        .btn-nav:hover {
+            background-color: #ffa000;
+        }
+        .btn-danger {
+            background-color: #e74c3c;
+            color: white;
+            width: 100%;
+            margin-top: 20px;
+        }
+        .btn-danger:hover { background-color: #c0392b; }
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            background: #333;
+            color: #fff;
+            padding: 12px 25px;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            opacity: 0;
+            transition: opacity 0.3s;
+            pointer-events: none;
+            z-index: 1000;
+        }
+        .section-title {
+            margin-top: 30px;
+            color: var(--ps-dark);
+            font-size: 1.1rem;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img src="https://i.ibb.co/9Bp0jkF/PS-2-1.png" alt="Psicosentidos">
+    </header>
+
+    <div class="container">
+        
+        <div id="step-1" class="step active">
+            <h2>Paso 1: Bienvenida Inicial</h2>
+            <div class="input-group">
+                <label for="leadName">¿Cómo se llama el paciente?</label>
+                <input type="text" id="leadName" placeholder="Ej. Anthony" oninput="updateNames()">
+            </div>
+            
+            <div class="message-box" id="msg-intro">Hola Buenos Dias, Soy Gabriela 😊
+Bienvenido/a a PsicoSentidos, Centro Psicológico y Psicoterapeuta, desde este momento estamos aqui para acompañarte en tu recuperacion emocional ✨🧠☘️
+
+Para brindarte una atención personalizada. Por favor podrías indicarme tu nombre, apellido y si nos escribes desde Lima o Provincia 😊</div>
+            <button class="btn-copy" onclick="copyText('msg-intro')">📋 Copiar Bienvenida</button>
+
+            <div class="options-grid">
+                <button class="btn-nav" onclick="saveLocation('lima'); goToStep(2)">📍 Escribe de Lima</button>
+                <button class="btn-nav" onclick="saveLocation('provincia'); goToStep(2)">🌎 Escribe de Provincia</button>
+            </div>
+        </div>
+
+        <div id="step-2" class="step">
+            <h2>Paso 2: Sede y Motivo de Consulta</h2>
+            
+            <div id="loc-lima" style="display:none;">
+                <div class="message-box" id="msg-lima">Que gusto saludarte <span class="d-name">[Nombre]</span>😊, te comento que nosotros también nos encontramos en Lima🤩 (distrito de San isidro); nuestra atención es totalmente presencial con la finalidad de brindarte sesiones de terapia de ALTO IMPACTO, donde obtendras una escucha activa, y las herramientas necesarias para afrontar el proceso en el que te encuentres</div>
+                <button class="btn-copy" onclick="copyText('msg-lima')">📋 Copiar Respuesta Lima</button>
+            </div>
+
+            <div id="loc-provincia" style="display:none;">
+                <div class="message-box" id="msg-provincia">Que gusto saludarte <span class="d-name">[Nombre]</span>, te comento que nosotros nos encontramos en Lima, sin embargo atendemos a pacientes de todo el país de manera remota a través de videollamadas. Gracias a nuestra amplia experiencia y formación te brindaremos sesiones de terapia EFECTIVA, donde obtendras una escucha activa, y las herramientas necesarias para afrontar el proceso en el que te encuentres 😊</div>
+                <button class="btn-copy" onclick="copyText('msg-provincia')">📋 Copiar Respuesta Provincia</button>
+            </div>
+
+            <div class="section-title">Indagar el Motivo:</div>
+            <div class="message-box" id="msg-motivo">Para ayudarte mejor, por favor coméntame un poco más sobre el motivo de tu consulta? 💜
+
+Podrías comentarme brevemente qué te motiva a buscar apoyo hoy. Generalmente, nuestros pacientes se encuentran en una de estas tres áreas: 
+
+Bienestar Individual: (Ansiedad, depresión, autoestima o miedos). 
+Relaciones y Familia: (Conflictos de pareja o convivencia familiar). 
+Desarrollo Juvenil: (Apoyo para niños o adolescentes). ¿Con cuál de ellas sientes que conectas más en este momento?</div>
+            <button class="btn-copy" onclick="copyText('msg-motivo')">📋 Copiar Indagación</button>
+
+            <button class="btn-nav" style="width:100%; margin-top: 15px;" onclick="goToStep(3)">➡️ El paciente respondió su motivo</button>
+        </div>
+
+        <div id="step-3" class="step">
+            <h2>Paso 3: Empatía y Selección de Terapia</h2>
+            <p><strong>Opción 1:</strong> Cuando la situación es muy fuerte o abrumadora.</p>
+            <div class="message-box" id="msg-emp1">Entiendo <span class="d-name">[Nombre]</span> 😔, estoy aquí para apoyarte en todo este proceso, y ayudarte a lograr una atención especializada muy pronto, que te permita sentirte mejor, y encontrar una solución. ❤️‍🩹</div>
+            <button class="btn-copy" onclick="copyText('msg-emp1')">📋 Copiar Empatía 1</button>
+
+            <p><strong>Opción 2:</strong> Para validar emociones específicas (debes completar la razón).</p>
+            <div class="message-box" id="msg-emp2">Oh comprendo😔, es valiente reconocer lo que estás experimentando y buscar ayuda para manejarlo, es normal que te sientas así por _____________🥹
+¡Recuerda! Que estoy aquí para apoyarte en todo este proceso, y ayudarte a lograr una atención especializada muy pronto, que te permita sentirte mejor, y encontrar una solución. ❤️‍🩹</div>
+            <button class="btn-copy" onclick="copyText('msg-emp2')">📋 Copiar Empatía 2</button>
+
+            <p><strong>Opción 3:</strong> Empatía general.</p>
+            <div class="message-box" id="msg-emp3">Oh comprendo 😔 es valiente reconocer lo que estás experimentando y buscar ayuda para manejarlo. 🥹 ¡Recuerda! Que estoy aquí para apoyarte en todo este proceso, y ayudarte a lograr una atención especializada muy pronto, que te permita sentirte mejor, y encontrar una solución. ❤️‍🩹</div>
+            <button class="btn-copy" onclick="copyText('msg-emp3')">📋 Copiar Empatía 3</button>
+
+            <div class="section-title">Pregunta de Transición (Elige una según el caso):</div>
+            <div class="options-grid">
+                <div style="grid-column: span 2;">
+                    <div class="message-box" id="msg-trans1">De acuerdo a lo que me comentas <span class="d-name">[Nombre]</span>, ¿estas buscando terapia individual?</div>
+                    <button class="btn-copy" onclick="copyText('msg-trans1')">📋 Individual</button>
+                </div>
+                <div style="grid-column: span 2;">
+                    <div class="message-box" id="msg-trans2">De acuerdo a lo que me comentas <span class="d-name">[Nombre]</span>, ¿estas buscando terapia familiar o de pareja?</div>
+                    <button class="btn-copy" onclick="copyText('msg-trans2')">📋 Familiar/Pareja</button>
+                </div>
+                <div style="grid-column: span 2;">
+                    <div class="message-box" id="msg-trans3">De acuerdo a lo que me comentas, te puedo compartir nuestros planes de atención; contamos con dos tipos de terapias: 
+1️⃣ Terapia individual (Niños, Adolescentes y Adultos)
+2️⃣ Terapia Familiar o parejas.
+¿Con cuál de ellas sientes que te identificas?</div>
+                    <button class="btn-copy" onclick="copyText('msg-trans3')">📋 Mostrar Opciones</button>
+                </div>
+            </div>
+
+            <button class="btn-nav" style="width:100%; margin-top: 15px;" onclick="goToStep(4)">➡️ Avanzar a Planes y Precios</button>
+        </div>
+
+        <div id="step-4" class="step">
+            <h2>Paso 4: Explicación de la Terapia y Precios</h2>
+            
+            <p><strong>Guiones para Terapia Individual:</strong></p>
+            <div class="message-box" id="msg-ind1">Te comento✨, en este plan tienes la opción de dar comienzo con el tratamiento de manera personal o individual 🙎‍♀️🙎‍♂️ y, de ser necesario, incluir luego a tu pareja o grupo familiar. Es ideal, si quieres superar depresión, ansiedad, baja autoestima, miedos, fobias, trastornos alimenticios, toma de decisiones e inseguridades. ¿Estás de acuerdo?</div>
+            <button class="btn-copy" onclick="copyText('msg-ind1')">📋 Copiar Opc. Ind 1</button>
+
+            <div class="message-box" id="msg-ind2">Bien, en el plan individual estarías dando comienzo a sesiones de terapia individualizadas con nuestro psicoterapeuta 🙎‍♀️🙎‍♂️ Toma en cuenta, que estas sesiones son de ALTO IMPACTO por lo que tu recuperación iniciara desde la sesión # 1. ¿Estás de acuerdo?</div>
+            <button class="btn-copy" onclick="copyText('msg-ind2')">📋 Copiar Opc. Ind 2</button>
+
+            <p><strong>Guiones para Terapia Familiar/Pareja:</strong></p>
+            <div class="message-box" id="msg-par1">Te comento que Nuestro Plan Familiar/Pareja 👨‍👩‍👧‍👦, les permitirá iniciar el tratamiento en conjunto con las personas relacionadas con la situación actual. Llevar este tipo de terapia es la manera más sabia de aprender a manejar todo tipo de conflictos dentro del hogar y recuperar la armonía y convivencia familiar. ¿Estás de acuerdo?</div>
+            <button class="btn-copy" onclick="copyText('msg-par1')">📋 Copiar Opc. Par 1</button>
+
+            <div class="message-box" id="msg-par2">Bien, en el Plan Familiar/Pareja 👨‍👩‍👧‍👦, estarías dando comienzo a sesiones en conjunto con las personas relacionadas a la situación actual. Toma en cuenta, que estas sesiones son de ALTO IMPACTO por lo que tu recuperación iniciara desde la sesión # 1. ¿Estás de acuerdo?</div>
+            <button class="btn-copy" onclick="copyText('msg-par2')">📋 Copiar Opc. Par 2</button>
+
+            <div class="section-title">Envío de Precios:</div>
+            <div class="message-box" id="msg-precios">Bien, te comento que para garantizar una recuperación efectiva, duradera, y prevenir futuras recaídas emocionales, las sesiones se realizan de forma semanal (una o dos por semana). Por ello, contamos con precios especiales en planes de 4, 8 y 12 sesiones, que te detallo a continuación:
+
+Terapia Individual:
+Contamos con paquete de sesiones de 45 minutos
+✅ Paquete de 4 sesiones: S/377
+✅ Paquete de 8 sesiones: S/687
+✅ Paquete de 12 sesiones: S/887</div>
+            <button class="btn-copy" onclick="copyText('msg-precios')">📋 Copiar Precios Individual</button>
+
+            <button class="btn-nav" style="width:100%; margin-top: 15px;" onclick="goToStep(5)">➡️ Avanzar a Cierre y Reserva</button>
+        </div>
+
+        <div id="step-5" class="step">
+            <h2>Paso 5: Diagnóstico, Disponibilidad y Reserva</h2>
+            
+            <p><strong>El tiempo del diagnóstico depende de la sede:</strong></p>
+            <div id="diag-lima" style="display:none;">
+                <div class="message-box" id="msg-diag-lima">Para asegurar que recibas la estrategia terapéutica más efectiva desde el inicio, el primer paso es tu Sesión Diagnóstica y Estructuración de Plan (15 minutos de duración). En este espacio, el especialista analizará tu caso a profundidad para diseñar la estrategia terapeutica que mejor se adapte a ti. 🍃🙌🏻
+
+Me comentas ¿Agendamos el primer encuentro para hoy o mañana?</div>
+                <button class="btn-copy" onclick="copyText('msg-diag-lima')">📋 Copiar Diagnóstico (Lima)</button>
+            </div>
+
+            <div id="diag-provincia" style="display:none;">
+                <div class="message-box" id="msg-diag-prov">Para asegurar que recibas la estrategia terapéutica más efectiva desde el inicio, el primer paso es tu Sesión Diagnóstica y Estructuración de Plan (25-30 minutos de duración). En este espacio, el especialista analizará tu caso a profundidad para diseñar la estrategia terapeutica que mejor se adapte a ti. 🍃🙌🏻
+
+Me comentas ¿Agendamos el primer encuentro para hoy o mañana?</div>
+                <button class="btn-copy" onclick="copyText('msg-diag-prov')">📋 Copiar Diagnóstico (Provincia)</button>
+            </div>
+
+            <p><strong>Respuestas Rápidas para Horarios:</strong></p>
+            <div class="options-grid">
+                <button class="btn-copy" onclick="copyText('msg-hor1')">📋 Claro, para mañana</button>
+                <div id="msg-hor1" style="display:none;">Claro, para mañana</div>
+                
+                <button class="btn-copy" onclick="copyText('msg-hor2')">📋 Sí para hoy por la tarde pueden?</button>
+                <div id="msg-hor2" style="display:none;">Sí para hoy por la tarde pueden?</div>
+                
+                <button class="btn-copy" style="grid-column: span 2;" onclick="copyText('msg-hor3')">📋 ¿Podría ser para el martes de la otra semana?</button>
+                <div id="msg-hor3" style="display:none;">¿Podría ser para el martes de la otra semana?</div>
+            </div>
+
+            <p><strong>Enviar Disponibilidad y Cierre:</strong></p>
+            <div class="message-box" id="msg-dispo">Perfecto, cuento con la siguiente disponibilidad: 
+
+_____
+_____
+_____
+
+¿Que horario te es factible _____?</div>
+            <button class="btn-copy" onclick="copyText('msg-dispo')">📋 Copiar Disponibilidad</button>
+
+            <div class="message-box" id="msg-reserva">Para esta hora ____
+
+Perfecto, <span class="d-name">[Nombre]</span>, para garantizar la exclusividad de tu espacio con el especialista y formalizar tu inicio con nuestra especialista, solo requerimos un abono de reserva de S/ 20. Este monto se descontará del valor total de tu atención. ¿Prefieres realizar el abono por Yape, transferencia o link de pago?
+
+📍Coméntame ¿Qué opción de pago prefieres?</div>
+            <button class="btn-copy" onclick="copyText('msg-reserva')">📋 Copiar Cierre Final (S/ 20)</button>
+
+            <button class="btn-nav" style="width:100%; margin-top: 15px;" onclick="goToStep(6)">➡️ Ver Mensajes de Seguimiento</button>
+        </div>
+
+        <div id="step-6" class="step">
+            <h2>Mensajes de Seguimiento</h2>
+            <p>En caso no contesten o no agenden, utiliza estos guiones (envía flyer si corresponde):</p>
+            
+            <p><strong>Opción A (Se quedó en la reserva):</strong></p>
+            <div class="message-box follow-up" id="msg-segA">Hola <span class="d-name">[Nombre]</span>, noto que nos quedamos en el paso de la reserva. Entiendo que a veces el día se complica, pero no quería dejar pasar más tiempo sin asegurarme de que recibiste la información para tu sesión diagnostica. ¿Pudiste revisar los horarios o tienes alguna duda adicional?
+
+1.- Sí, por favor indicame disponibilidad para mañana
+2.- Por favor, reenvíame la información de los planes
+3.- Gracias, no deseo recibir más información</div>
+            <button class="btn-copy" onclick="copyText('msg-segA')">📋 Copiar Seguimiento A</button>
+
+            <p><strong>Opción B (Liberación de espacio):</strong></p>
+            <div class="message-box follow-up" id="msg-segB">Hola <span class="d-name">[Nombre]</span>, paso a saludarte y comentarte que liberaremos el espacio que teníamos consultado para tu diagnóstico. Estaremos aquí para cuando te sientas listo para dar ese primer paso hacia tu bienestar emocional. ¡Que tengas un gran día!
+
+1.- Sí, por favor indicame cual es el horario disponible para los próximos días
+2.- Por favor, reenvíame la información de los planes para revisarlos bien
+3.- Gracias, no deseo recibir más información</div>
+            <button class="btn-copy" onclick="copyText('msg-segB')">📋 Copiar Seguimiento B</button>
+
+            <p><strong>Opción C (Tip de Ansiedad + Video):</strong></p>
+            <div class="message-box follow-up" id="msg-segC">Hola <span class="d-name">[Nombre]</span>, recordé tu consulta y quería compartirte este breve tip sobre cómo manejar la ansiedad en días de mucha carga. Espero que te sirva mucho hoy
+
+(Link de Vídeo de nuestras psicologas, donde explican como manejar la ansiedad)
+
+Ésta y muchas más herramientas se pueden trabajar en nuestros planes terapeuticos ¿Deseas ver nuestros planes y lo que contienen cada uno o tienes alguna duda adicional?
+
+1.- Sí, por favor indicame enviame la información de todos los planes
+2.- Gracias, no deseo recibir más información</div>
+            <button class="btn-copy" onclick="copyText('msg-segC')">📋 Copiar Seguimiento C</button>
+
+            <p><strong>Opción D (Cupos Liberados):</strong></p>
+            <div class="message-box follow-up" id="msg-segD">Hola <span class="d-name">[Nombre]</span>, se han liberado 2 cupos para sesiones presenciales/remotas esta semana. Si aún deseas iniciar tu proceso de recuperación, es un excelente momento para asegurar tu lugar. ¿Pudiste revisar los horarios o tienes alguna duda adicional?
+
+1.- Sí, por favor indicame disponibilidad para mañana
+2.- Por favor, reenvíame la información de los planes
+3.- Gracias, no deseo recibir más información</div>
+            <button class="btn-copy" onclick="copyText('msg-segD')">📋 Copiar Seguimiento D</button>
+
+            <button class="btn-nav btn-danger" onclick="location.reload()">🔄 Finalizar e Iniciar Nuevo Paciente</button>
+        </div>
+
+    </div>
+
+    <div id="toast" class="toast">Texto copiado al portapapeles</div>
+
+    <script>
+        let patientLoc = "";
+        let counters = {};
+
+        // Diccionario con las variaciones de los mensajes (Spintax)
+        const messageVariations = {
+            'msg-intro': [
+                "Hola Buenos Dias, Soy Gabriela 😊\nBienvenido/a a PsicoSentidos, Centro Psicológico y Psicoterapeuta, desde este momento estamos aqui para acompañarte en tu recuperacion emocional ✨🧠☘️\n\nPara brindarte una atención personalizada. Por favor podrías indicarme tu nombre, apellido y si nos escribes desde Lima o Provincia 😊",
+                "¡Hola! Qué tal, mi nombre es Gabriela 😊\nTe damos la más cálida bienvenida a PsicoSentidos, tu centro psicológico y psicoterapéutico. Desde ya, estamos listos para guiarte en tu proceso de sanación emocional ✨🧠☘️\n\nPara poder atenderte mejor, ¿me ayudarías con tu nombre, apellido y confirmándome si nos escribes de Lima o provincia? 😊",
+                "Hola, te saluda Gabriela de PsicoSentidos 😊\nGracias por comunicarte con nosotros. A partir de este momento estamos aquí para apoyarte paso a paso en tu bienestar emocional ✨🧠☘️\n\nPara darte una atención más personalizada, ¿podrías indicarme tu nombre completo y en qué ciudad te encuentras (Lima o provincia)? 😊"
+            ],
+            'msg-lima': [
+                "Que gusto saludarte <span class=\"d-name\">[Nombre]</span>😊, te comento que nosotros también nos encontramos en Lima🤩 (distrito de San isidro); nuestra atención es totalmente presencial con la finalidad de brindarte sesiones de terapia de ALTO IMPACTO, donde obtendras una escucha activa, y las herramientas necesarias para afrontar el proceso en el que te encuentres",
+                "¡Excelente <span class=\"d-name\">[Nombre]</span>! 😊 Qué bueno coincidir, nuestra sede también está en Lima (San Isidro) 🤩. Trabajamos de manera presencial para garantizarte sesiones de ALTO IMPACTO, enfocándonos en escucharte activamente y darte las herramientas ideales para la situación que atraviesas.",
+                "¡Qué alegría <span class=\"d-name\">[Nombre]</span>! 😊 Te cuento que nosotros también estamos ubicados en Lima 🤩, exactamente en San Isidro. Nuestra modalidad es 100% presencial para ofrecerte terapias de ALTO IMPACTO, brindándote un espacio seguro, escucha activa y las estrategias que necesitas."
+            ],
+            'msg-provincia': [
+                "Que gusto saludarte <span class=\"d-name\">[Nombre]</span>, te comento que nosotros nos encontramos en Lima, sin embargo atendemos a pacientes de todo el país de manera remota a través de videollamadas. Gracias a nuestra amplia experiencia y formación te brindaremos sesiones de terapia EFECTIVA, donde obtendras una escucha activa, y las herramientas necesarias para afrontar el proceso en el que te encuentres 😊",
+                "¡Un gusto saludarte <span class=\"d-name\">[Nombre]</span>! Te cuento que nuestra sede principal está en Lima, pero llegamos a todo el país mediante videollamadas. Con nuestra experiencia, te garantizamos sesiones virtuales EFECTIVAS y de alto impacto, brindándote las herramientas exactas que necesitas en este momento 😊",
+                "Encantada de conocerte <span class=\"d-name\">[Nombre]</span>. Aunque nuestra clínica está en Lima, atendemos a nivel nacional de forma online. A través de nuestras videollamadas recibirás una terapia EFECTIVA, con escucha activa y estrategias prácticas para superar el proceso que estás viviendo 😊"
+            ],
+            'msg-motivo': [
+                "Para ayudarte mejor, por favor coméntame un poco más sobre el motivo de tu consulta? 💜\n\nPodrías comentarme brevemente qué te motiva a buscar apoyo hoy. Generalmente, nuestros pacientes se encuentran en una de estas tres áreas: \n\nBienestar Individual: (Ansiedad, depresión, autoestima o miedos). \nRelaciones y Familia: (Conflictos de pareja o convivencia familiar). \nDesarrollo Juvenil: (Apoyo para niños o adolescentes). ¿Con cuál de ellas sientes que conectas más en este momento?",
+                "Para poder guiarte de la mejor manera, ¿me podrías contar un poquito sobre el motivo de tu consulta? 💜\n\nNormalmente, quienes acuden a nosotros buscan apoyo en una de estas tres áreas principales:\n\n1. Bienestar Individual (Ansiedad, tristeza, autoestima, miedos).\n2. Relaciones y Familia (Problemas de pareja o dinámica familiar).\n3. Desarrollo Juvenil (Apoyo infantil o para adolescentes).\n¿Cuál de estas áreas describe mejor lo que estás buscando hoy?",
+                "Me gustaría entender mejor tu situación para orientarte correctamente. ¿Podrías comentarme brevemente qué te motiva a escribirnos hoy? 💜\n\nNuestros especialistas suelen enfocarse en tres áreas:\n\n- Bienestar Individual: (Manejo de ansiedad, depresión, autoestima).\n- Pareja y Familia: (Mejorar la convivencia o resolver conflictos).\n- Desarrollo Juvenil: (Terapia para niños o adolescentes).\n¿Con cuál te identificas más en este momento?"
+            ],
+            'msg-emp1': [
+                "Entiendo <span class=\"d-name\">[Nombre]</span> 😔, estoy aquí para apoyarte en todo este proceso, y ayudarte a lograr una atención especializada muy pronto, que te permita sentirte mejor, y encontrar una solución. ❤️‍🩹",
+                "Comprendo perfectamente por lo que pasas, <span class=\"d-name\">[Nombre]</span> 😔. Quiero que sepas que cuentas con nuestro apoyo para iniciar una atención especializada pronto, logrando que te sientas mejor y encuentres la salida a esta situación. ❤️‍🩹",
+                "Lamento mucho que estés atravesando esto, <span class=\"d-name\">[Nombre]</span> 😔. Estamos aquí para acompañarte y brindarte la atención especializada que necesitas para que pronto recuperes tu tranquilidad y encuentres soluciones. ❤️‍🩹"
+            ],
+            'msg-segA': [
+                "Hola <span class=\"d-name\">[Nombre]</span>, noto que nos quedamos en el paso de la reserva. Entiendo que a veces el día se complica, pero no quería dejar pasar más tiempo sin asegurarme de que recibiste la información para tu sesión diagnostica. ¿Pudiste revisar los horarios o tienes alguna duda adicional?\n\n1.- Sí, por favor indicame disponibilidad para mañana\n2.- Por favor, reenvíame la información de los planes\n3.- Gracias, no deseo recibir más información",
+                "¡Hola <span class=\"d-name\">[Nombre]</span>! Vi que pausamos en la parte de la reserva. Sé que el día a día puede ser ajetreado, pero quería escribirte para saber si pudiste revisar la información de tu sesión diagnóstica. ¿Tienes alguna pregunta o revisamos horarios?\n\n1.- Sí, por favor indicame disponibilidad para mañana\n2.- Por favor, reenvíame la información de los planes\n3.- Gracias, no deseo recibir más información",
+                "Hola <span class=\"d-name\">[Nombre]</span>, ¿cómo estás? Me di cuenta que nos faltó completar tu reserva. Como a veces surgen imprevistos, te escribo para saber si lograste ver los horarios de tu sesión diagnóstica o si necesitas ayuda con algo más.\n\n1.- Sí, por favor indicame disponibilidad para mañana\n2.- Por favor, reenvíame la información de los planes\n3.- Gracias, no deseo recibir más información"
+            ]
+        };
+
+        function updateNames() {
+            const name = document.getElementById('leadName').value || "_____";
+            document.querySelectorAll('.d-name').forEach(el => el.textContent = name);
+        }
+
+        function saveLocation(loc) {
+            patientLoc = loc;
+            document.getElementById('diag-lima').style.display = (loc === 'lima') ? 'block' : 'none';
+            document.getElementById('diag-provincia').style.display = (loc === 'provincia') ? 'block' : 'none';
+            document.getElementById('loc-lima').style.display = (loc === 'lima') ? 'block' : 'none';
+            document.getElementById('loc-provincia').style.display = (loc === 'provincia') ? 'block' : 'none';
+        }
+
+        function goToStep(num) {
+            document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+            document.getElementById('step-' + num).classList.add('active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function copyText(id) {
+            // 1. Obtener y copiar el texto actual al portapapeles
+            const element = document.getElementById(id);
+            const textToCopy = element.innerText.trim();
+            
+            navigator.clipboard.writeText(textToCopy).then(() => {
+                // Mostrar notificación de copiado
+                const toast = document.getElementById("toast");
+                toast.style.opacity = "1";
+                setTimeout(() => { toast.style.opacity = "0"; }, 2000);
+
+                // 2. Lógica de Spintax: Rotar el mensaje si existen variaciones para este ID
+                if (messageVariations[id]) {
+                    // Inicializar el contador para este ID si no existe
+                    if (counters[id] === undefined) {
+                        counters[id] = 0;
+                    }
+                    
+                    // Avanzar al siguiente mensaje en el ciclo
+                    counters[id] = (counters[id] + 1) % messageVariations[id].length;
+                    
+                    // Actualizar el HTML de la caja de mensaje
+                    element.innerHTML = messageVariations[id][counters[id]];
+                    
+                    // Volver a aplicar el nombre del paciente en la nueva plantilla insertada
+                    updateNames();
+                }
+            });
+        }
+    </script>
+</body>
+</html>
